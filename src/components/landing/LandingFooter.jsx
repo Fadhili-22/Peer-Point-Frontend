@@ -16,15 +16,15 @@ const footerSupportLinks = [
 
 export default function LandingFooter() {
   return (
-    <footer className="bg-dark-surface pb-10 pt-20 text-white">
+    <footer className="bg-surface-dark pb-10 pt-20">
       <div className="mx-auto w-full max-w-[1200px] px-5 md:px-10">
         <div className="mb-16 flex flex-col items-start justify-between gap-12 md:flex-row">
           <div className="max-w-sm space-y-6">
-            <div className="flex items-center gap-2 font-heading text-2xl font-semibold text-primary">
+            <div className="flex items-center gap-2 font-heading text-2xl font-semibold text-on-dark-accent">
               <MessageCircle className="h-6 w-6" aria-hidden="true" />
               PeerPoint
             </div>
-            <p className="font-body text-base text-gray-400">
+            <p className="font-body text-base text-outline-muted">
               Strathmore University&apos;s dedicated peer-to-peer mental health
               support platform. Providing a safe, anonymous sanctuary for student
               well-being.
@@ -48,15 +48,15 @@ export default function LandingFooter() {
           </div>
           <div className="grid grid-cols-2 gap-16">
             <div className="space-y-6">
-              <h4 className="font-heading text-sm font-semibold uppercase tracking-widest text-primary">
+              <h4 className="font-heading text-sm font-semibold uppercase tracking-widest text-on-dark-accent">
                 Platform
               </h4>
-              <ul className="space-y-4 font-body text-base text-gray-400">
+              <ul className="space-y-4 font-body text-base text-outline-muted">
                 {footerPlatformLinks.map((link) => (
                   <li key={link}>
                     <a
                       href="#"
-                      className="transition-colors duration-200 hover:text-primary"
+                      className="transition-colors duration-200 hover:text-on-dark-accent"
                     >
                       {link}
                     </a>
@@ -65,15 +65,15 @@ export default function LandingFooter() {
               </ul>
             </div>
             <div className="space-y-6">
-              <h4 className="font-heading text-sm font-semibold uppercase tracking-widest text-primary">
+              <h4 className="font-heading text-sm font-semibold uppercase tracking-widest text-on-dark-accent">
                 Support
               </h4>
-              <ul className="space-y-4 font-body text-base text-gray-400">
+              <ul className="space-y-4 font-body text-base text-outline-muted">
                 {footerSupportLinks.map((link) => (
                   <li key={link}>
                     <a
                       href="#"
-                      className="transition-colors duration-200 hover:text-primary"
+                      className="transition-colors duration-200 hover:text-on-dark-accent"
                     >
                       {link}
                     </a>
@@ -84,10 +84,10 @@ export default function LandingFooter() {
           </div>
         </div>
         <div className="flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-8 md:flex-row">
-          <p className="text-xs font-medium text-gray-400">
+          <p className="text-xs font-medium text-outline-muted">
             © 2024 PeerPoint. All rights reserved.
           </p>
-          <div className="flex items-center gap-3 rounded-full border border-white/5 bg-white/5 px-4 py-2 text-primary">
+          <div className="flex items-center gap-3 rounded-full border border-white/5 bg-white/5 px-4 py-2 text-on-dark-accent">
             <BadgeCheck className="h-4 w-4" aria-hidden="true" />
             <span className="text-xs font-semibold uppercase tracking-wider">
               Endorsed by Strathmore University Mental Health Club

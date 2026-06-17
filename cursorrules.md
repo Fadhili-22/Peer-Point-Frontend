@@ -28,16 +28,35 @@ src/
 
 ## Design Tokens (registered in tailwind.config.js theme.extend.colors)
 - primary: #006470
-- primary-dark: #00525C
+- primary-light: #2D7D8A
+- primary-dark: #004E59
+- primary-accent: #A4EEFD
 - background: #F7F9FF
-- dark-surface: #1E2A35
+- surface: #FFFFFF
+- surface-muted: #ECF4FF
+- surface-dark: #26323D
+- soft-teal: #E9F2F3
+- on-surface: #111D27
+- on-surface-muted: #3F484A
+- on-surface-subtle: #6F797B
+- on-primary: #FFFFFF
+- on-dark-accent: #A4EEFD
+- outline: #6F797B
+- outline-muted: #BEC8CA
+- accent-gold: #E79D19
+- strathmore-blue: #02338D
 - success: #10B981
 - warning: #F59E0B
 - danger: #EF4444
 - crisis: #CC0000
 - crisis-light: #FFDAD4
-- surface-low: #ECF4FF
-- soft-teal: #E9F2F3
+
+### Usage rules
+- `primary` = main interactive color (buttons, links, focus rings). `primary-light` = secondary/decorative accent only — never the main CTA color.
+- Body/secondary text uses `on-surface-muted` or `on-surface-subtle` — never raw `gray-*`.
+- `surface-dark` is for dark backgrounds (footer) only — never as text color.
+- Star ratings use `accent-gold`, not `warning`.
+- `crisis`/`crisis-light` remain reserved for CrisisSupportCard only.
 
 ## CRITICAL COLOR RULE
 `crisis` and `crisis-light` exist ONLY for the CrisisSupportCard component (the 24/7 emergency helpline card seen on student/counsellor dashboards). Never use `crisis` colors for buttons, nav items, badges, links, active states, or anything else anywhere in the app. If something needs urgent/error styling outside the crisis card, use `danger`, not `crisis`. This is a hard rule, not a style suggestion.

@@ -4,7 +4,7 @@
 
 @layer base {
   html {
-    @apply font-body text-dark-surface bg-background antialiased;
+    @apply font-body text-on-surface bg-background antialiased;
   }
 
   h1,
