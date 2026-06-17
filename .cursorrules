@@ -1,5 +1,4 @@
-# PeerPoint Frontend — Project Rules
-
+# PeerPoint is a peer counselling platform for Strathmore University where trained student peer counsellors provide support to fellow students under administrative oversight.
 ## Context
 PeerPoint is a peer counselling platform for Strathmore University. This is the frontend-only phase: mock auth, no backend calls, realistic placeholder data only. The goal is a clean, demoable UI — not a finished product.
 
@@ -54,14 +53,134 @@ Calm, trustworthy, soft, student-friendly, modern. Generous spacing, rounded cor
 - No static, lifeless interfaces
 
 ## Auth (mock only — no API calls anywhere in this phase)
+
 User shape:
+
 ```js
-{ id, fullName, email, role: "student" | "counsellor" | "admin", isVerified }
+{
+  id,
+  fullName,
+  email,
+  role: "student" | "counsellor" | "admin",
+  isVerified
+}
 ```
-Test logins:
-- student@peerpoint.com / 123456 → redirect /student
-- counsellor@peerpoint.com / 123456 → redirect /counsellor if isVerified, else /pending-approval
-- admin@peerpoint.com / 123456 → redirect /admin
+
+### Account Lifecycle
+
+All new users register as **students**.
+
+There is no public counsellor signup flow.
+
+There is no public admin signup flow.
+
+A counsellor account is created when an administrator promotes an existing student account to the `counsellor` role.
+
+An admin account can only exist as a predefined system account in this frontend demo.
+
+### Signup Rules
+
+Students may sign up using a Strathmore University email address.
+
+Valid signup email format:
+
+```text
+@strathmore.edu
+```
+
+If the email does not end with `@strathmore.edu`, display the inline error:
+
+```text
+Please use your Strathmore University email address.
+```
+
+Display the error directly beneath the email field.
+
+Do not silently fail validation.
+
+New signups should create a mock user with:
+
+```js
+{
+  role: "student",
+  isVerified: true
+}
+```
+
+### Test Logins
+
+Student:
+
+```text
+student@peerpoint.com
+123456
+```
+
+Redirect:
+
+```text
+/student
+```
+
+Counsellor:
+
+```text
+counsellor@peerpoint.com
+123456
+```
+
+Redirect:
+
+```text
+/counsellor
+```
+
+Admin:
+
+```text
+admin@peerpoint.com
+123456
+```
+
+Redirect:
+
+```text
+/admin
+```
+
+These test accounts exist only for frontend routing and demonstration purposes.
+
+They do not imply public signup paths for counsellors or admins.
+
+### Route Behaviour
+
+Unauthenticated users:
+
+```text
+Landing
+Login
+Signup
+```
+
+Authenticated students:
+
+```text
+/student
+```
+
+Authenticated counsellors:
+
+```text
+/counsellor
+```
+
+Authenticated admins:
+
+```text
+/admin
+```
+
+Role-based routing should be enforced through the existing mock authentication flow.
 
 Signup validation: email must end in `@strathmore.edu` for both student and counsellor signup. If not, show an inline error: "Please use your Strathmore University email address." Do not block on this silently — show the message under the email field.
 
