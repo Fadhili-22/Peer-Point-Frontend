@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 export default function LandingCTA() {
   return (
     <section className="px-5 py-20">
-      <div className="relative mx-auto max-w-[1200px] overflow-hidden rounded-[48px] bg-primary p-12 text-center text-white md:p-24">
+      <div className="relative mx-auto max-w-[1200px] overflow-hidden rounded-[48px] bg-primary p-12 text-center text-on-primary md:p-24">
         <div
           className="pointer-events-none absolute inset-0 opacity-10"
           aria-hidden="true"
@@ -21,7 +21,7 @@ export default function LandingCTA() {
           </p>
           <Link
             to="/signup"
-            className="inline-block rounded-2xl bg-white px-12 py-5 font-heading text-base font-semibold text-primary shadow-2xl transition-all duration-300 hover:scale-[1.02] hover:-translate-y-0.5"
+            className="inline-block rounded-2xl bg-surface px-12 py-5 font-heading text-base font-semibold text-primary shadow-2xl transition-all duration-300 hover:scale-[1.02] hover:-translate-y-0.5"
           >
             Start Your First Session
           </Link>

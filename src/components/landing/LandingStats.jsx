@@ -17,7 +17,7 @@ const stats = [
     icon: BadgeCheck,
     value: "Strathmore University",
     label: "Mental Health Club Endorsed",
-    iconClass: "text-primary-dark bg-surface-low",
+    iconClass: "text-strathmore-blue bg-surface-muted",
     isText: true,
   },
 ];
@@ -25,12 +25,12 @@ const stats = [
 export default function LandingStats() {
   return (
     <section className="mx-auto -mt-12 mb-24 w-full max-w-[1200px] px-5 md:px-10">
-      <div className="flex flex-col items-center justify-around gap-8 rounded-[24px] border border-gray-200/50 bg-white p-8 shadow-[0_4px_30px_0_rgba(0,0,0,0.05)] md:flex-row md:p-12">
+      <div className="flex flex-col items-center justify-around gap-8 rounded-[24px] border border-outline-muted/50 bg-surface p-8 shadow-[0_4px_30px_0_rgba(0,0,0,0.05)] md:flex-row md:p-12">
         {stats.map((stat, index) => (
           <div key={stat.label} className="contents">
             {index > 0 && (
               <div
-                className="hidden h-16 w-px bg-gray-200 md:block"
+                className="hidden h-16 w-px bg-outline-muted/20 md:block"
                 aria-hidden="true"
               />
             )}
@@ -42,15 +42,15 @@ export default function LandingStats() {
                 <stat.icon className="h-8 w-8" />
               </div>
               {stat.isText ? (
-                <span className="font-heading text-2xl font-semibold text-dark-surface">
+                <span className="font-heading text-2xl font-semibold text-on-surface">
                   {stat.value}
                 </span>
               ) : (
-                <span className="font-heading text-[32px] font-bold text-dark-surface">
+                <span className="font-heading text-[32px] font-bold text-on-surface">
                   {stat.value}
                 </span>
               )}
-              <span className="text-sm font-semibold uppercase tracking-wider text-gray-600">
+              <span className="text-sm font-semibold uppercase tracking-wider text-on-surface-muted">
                 {stat.label}
               </span>
             </div>

@@ -9,23 +9,23 @@ export default function LandingHero() {
       className="relative overflow-hidden bg-background pb-24 pt-16 md:pb-32 md:pt-24"
       style={{
         backgroundImage:
-          "radial-gradient(circle at 50% 50%, rgba(45, 125, 138, 0.06) 0%, transparent 70%)",
+          "radial-gradient(circle at 50% 50%, rgba(0, 100, 112, 0.06) 0%, transparent 70%)",
       }}
     >
       <div className="mx-auto grid w-full max-w-[1200px] items-center gap-12 px-5 md:grid-cols-2 md:px-10">
         <div className="space-y-6 text-left">
-          <h1 className="font-heading text-4xl font-bold leading-tight tracking-tight text-dark-surface md:text-[56px]">
+          <h1 className="font-heading text-4xl font-bold leading-tight tracking-tight text-on-surface md:text-[56px]">
             You don&apos;t have to <br />
             <span className="italic text-primary">figure it out alone.</span>
           </h1>
-          <p className="max-w-lg font-body text-lg leading-7 text-gray-600">
+          <p className="max-w-lg font-body text-lg leading-7 text-on-surface-muted">
             Connect with trained peer counsellors at Strathmore University.
             Anonymous, free, and always available to listen.
           </p>
           <div className="flex flex-wrap gap-4 pt-4">
             <Link
               to="/signup"
-              className="rounded-xl bg-primary px-8 py-4 font-heading text-base font-semibold text-white shadow-lg transition-all duration-200 hover:scale-[1.02] hover:-translate-y-0.5 hover:bg-primary-dark"
+              className="rounded-xl bg-primary px-8 py-4 font-heading text-base font-semibold text-on-primary shadow-lg transition-all duration-200 hover:scale-[1.02] hover:-translate-y-0.5 hover:bg-primary-dark"
             >
               Find a Counsellor
             </Link>
@@ -43,7 +43,7 @@ export default function LandingHero() {
             className="absolute -left-12 -top-12 h-64 w-64 rounded-full bg-soft-teal blur-3xl"
             aria-hidden="true"
           />
-          <article className="relative rounded-[32px] border border-soft-teal bg-white p-8 shadow-[0_20px_50px_rgba(0,100,112,0.08)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_24px_60px_rgba(0,100,112,0.12)]">
+          <article className="relative rounded-[32px] border border-soft-teal bg-surface p-8 shadow-[0_20px_50px_rgba(0,100,112,0.08)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_24px_60px_rgba(0,100,112,0.12)]">
             <div className="mb-6 flex items-center gap-4">
               <div className="flex h-16 w-16 items-center justify-center overflow-hidden rounded-full bg-soft-teal font-heading text-2xl font-semibold text-primary">
                 <img
@@ -53,7 +53,7 @@ export default function LandingHero() {
                 />
               </div>
               <div>
-                <h3 className="font-heading text-2xl font-semibold text-dark-surface">
+                <h3 className="font-heading text-2xl font-semibold text-on-surface">
                   Brian M.
                 </h3>
                 <div className="flex items-center gap-1.5 text-primary">
@@ -74,14 +74,14 @@ export default function LandingHero() {
                   Academic Anxiety
                 </span>
               </div>
-              <p className="font-body text-base italic leading-relaxed text-gray-600">
+              <p className="font-body text-base italic leading-relaxed text-on-surface-muted">
                 &ldquo;I&apos;m here to provide a safe space where you can share
                 whatever is on your mind without judgment.&rdquo;
               </p>
             </div>
             <Link
               to="/signup"
-              className="block w-full rounded-xl bg-primary py-4 text-center text-sm font-semibold text-white transition-all duration-300 hover:scale-[1.02] hover:-translate-y-0.5 hover:bg-primary-dark"
+              className="block w-full rounded-xl bg-primary py-4 text-center text-sm font-semibold text-on-primary transition-all duration-300 hover:scale-[1.02] hover:-translate-y-0.5 hover:bg-primary-dark"
             >
               Request Session
             </Link>

@@ -29,10 +29,10 @@ export default function LandingTestimonials() {
       <div className="mx-auto w-full max-w-[1200px] px-5 md:px-10">
         <div className="mb-16 flex flex-col items-end justify-between gap-6 md:flex-row">
           <div className="space-y-4">
-            <h2 className="font-heading text-3xl font-semibold text-dark-surface">
+            <h2 className="font-heading text-3xl font-semibold text-on-surface">
               Voices from Campus
             </h2>
-            <p className="font-body text-base text-gray-600">
+            <p className="font-body text-base text-on-surface-muted">
               Real feedback from students who found support through PeerPoint.
             </p>
           </div>
@@ -47,7 +47,7 @@ export default function LandingTestimonials() {
             <button
               type="button"
               aria-label="Next testimonial"
-              className="rounded-full bg-primary p-4 text-white transition-all duration-200 hover:scale-[1.02] hover:-translate-y-0.5 hover:bg-primary-dark"
+              className="rounded-full bg-primary p-4 text-on-primary transition-all duration-200 hover:scale-[1.02] hover:-translate-y-0.5 hover:bg-primary-dark"
             >
               <ChevronRight className="h-5 w-5" aria-hidden="true" />
             </button>
@@ -57,7 +57,7 @@ export default function LandingTestimonials() {
           {testimonials.map((testimonial) => (
             <blockquote
               key={testimonial.program}
-              className="relative rounded-[40px] border border-soft-teal bg-white p-12 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md"
+              className="relative rounded-[40px] border border-soft-teal bg-surface p-12 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md"
             >
               <Quote
                 className="absolute left-8 top-8 h-16 w-16 text-soft-teal"
@@ -65,14 +65,14 @@ export default function LandingTestimonials() {
               />
               <div className="relative z-10 space-y-6">
                 <StarRating />
-                <p className="font-body text-lg italic leading-relaxed text-dark-surface">
+                <p className="font-body text-lg italic leading-relaxed text-on-surface">
                   &ldquo;{testimonial.quote}&rdquo;
                 </p>
                 <footer>
-                  <p className="font-heading text-2xl font-semibold text-dark-surface">
+                  <p className="font-heading text-2xl font-semibold text-on-surface">
                     — Anonymous Student
                   </p>
-                  <p className="text-sm font-semibold text-gray-600">
+                  <p className="text-sm font-semibold text-on-surface-muted">
                     {testimonial.program}
                   </p>
                 </footer>

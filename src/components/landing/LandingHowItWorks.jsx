@@ -21,10 +21,10 @@ const steps = [
 
 export default function LandingHowItWorks() {
   return (
-    <section className="bg-surface-low py-24">
+    <section className="bg-surface-muted py-24">
       <div className="mx-auto w-full max-w-[1200px] px-5 md:px-10">
         <div className="mb-16 space-y-4 text-center">
-          <h2 className="font-heading text-3xl font-semibold text-dark-surface">
+          <h2 className="font-heading text-3xl font-semibold text-on-surface">
             How PeerPoint works
           </h2>
           <div
@@ -36,18 +36,18 @@ export default function LandingHowItWorks() {
           {steps.map((step) => (
             <article
               key={step.number}
-              className="group rounded-[32px] border border-transparent bg-white p-10 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-soft-teal hover:shadow-xl"
+              className="group rounded-[32px] border border-transparent bg-surface p-10 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-soft-teal hover:shadow-xl"
             >
               <div
-                className="mb-8 flex h-14 w-14 items-center justify-center rounded-2xl bg-primary font-heading text-2xl font-semibold text-white transition-transform duration-300 group-hover:scale-110"
+                className="mb-8 flex h-14 w-14 items-center justify-center rounded-2xl bg-primary font-heading text-2xl font-semibold text-on-primary transition-transform duration-300 group-hover:scale-110"
                 aria-hidden="true"
               >
                 {step.number}
               </div>
-              <h3 className="mb-4 font-heading text-2xl font-semibold text-dark-surface">
+              <h3 className="mb-4 font-heading text-2xl font-semibold text-on-surface">
                 {step.title}
               </h3>
-              <p className="font-body text-base leading-relaxed text-gray-600">
+              <p className="font-body text-base leading-relaxed text-on-surface-muted">
                 {step.description}
               </p>
             </article>
