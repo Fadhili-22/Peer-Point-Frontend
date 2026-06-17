@@ -1,0 +1,100 @@
+import { BadgeCheck, Globe, Mail, MessageCircle } from "lucide-react";
+
+const footerPlatformLinks = [
+  "Find Support",
+  "Knowledge Base",
+  "How it works",
+  "Become a Peer",
+];
+
+const footerSupportLinks = [
+  "Privacy Policy",
+  "Contact Support",
+  "Terms of Service",
+  "Emergency Info",
+];
+
+export default function LandingFooter() {
+  return (
+    <footer className="bg-dark-surface pb-10 pt-20 text-white">
+      <div className="mx-auto w-full max-w-[1200px] px-5 md:px-10">
+        <div className="mb-16 flex flex-col items-start justify-between gap-12 md:flex-row">
+          <div className="max-w-sm space-y-6">
+            <div className="flex items-center gap-2 font-heading text-2xl font-semibold text-primary">
+              <MessageCircle className="h-6 w-6" aria-hidden="true" />
+              PeerPoint
+            </div>
+            <p className="font-body text-base text-gray-400">
+              Strathmore University&apos;s dedicated peer-to-peer mental health
+              support platform. Providing a safe, anonymous sanctuary for student
+              well-being.
+            </p>
+            <div className="flex gap-4">
+              <a
+                href="#"
+                aria-label="Visit website"
+                className="rounded-lg bg-white/5 p-2 transition-colors duration-200 hover:scale-[1.02] hover:bg-white/10"
+              >
+                <Globe className="h-5 w-5" aria-hidden="true" />
+              </a>
+              <a
+                href="#"
+                aria-label="Send email"
+                className="rounded-lg bg-white/5 p-2 transition-colors duration-200 hover:scale-[1.02] hover:bg-white/10"
+              >
+                <Mail className="h-5 w-5" aria-hidden="true" />
+              </a>
+            </div>
+          </div>
+          <div className="grid grid-cols-2 gap-16">
+            <div className="space-y-6">
+              <h4 className="font-heading text-sm font-semibold uppercase tracking-widest text-primary">
+                Platform
+              </h4>
+              <ul className="space-y-4 font-body text-base text-gray-400">
+                {footerPlatformLinks.map((link) => (
+                  <li key={link}>
+                    <a
+                      href="#"
+                      className="transition-colors duration-200 hover:text-primary"
+                    >
+                      {link}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="space-y-6">
+              <h4 className="font-heading text-sm font-semibold uppercase tracking-widest text-primary">
+                Support
+              </h4>
+              <ul className="space-y-4 font-body text-base text-gray-400">
+                {footerSupportLinks.map((link) => (
+                  <li key={link}>
+                    <a
+                      href="#"
+                      className="transition-colors duration-200 hover:text-primary"
+                    >
+                      {link}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div className="flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-8 md:flex-row">
+          <p className="text-xs font-medium text-gray-400">
+            © 2024 PeerPoint. All rights reserved.
+          </p>
+          <div className="flex items-center gap-3 rounded-full border border-white/5 bg-white/5 px-4 py-2 text-primary">
+            <BadgeCheck className="h-4 w-4" aria-hidden="true" />
+            <span className="text-xs font-semibold uppercase tracking-wider">
+              Endorsed by Strathmore University Mental Health Club
+            </span>
+          </div>
+        </div>
+      </div>
+    </footer>
+  );
+}
