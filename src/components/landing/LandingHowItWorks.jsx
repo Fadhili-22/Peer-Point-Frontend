@@ -21,7 +21,7 @@ const steps = [
 
 export default function LandingHowItWorks() {
   return (
-    <section className="bg-surface-muted py-24">
+    <section id="how-it-works" className="bg-surface-muted py-24">
       <div className="mx-auto w-full max-w-[1200px] px-5 md:px-10">
         <div className="mb-16 space-y-4 text-center">
           <h2 className="font-heading text-3xl font-semibold text-on-surface">

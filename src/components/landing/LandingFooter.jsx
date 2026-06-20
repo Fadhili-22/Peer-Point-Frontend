@@ -1,10 +1,12 @@
+import { Link } from "react-router-dom";
 import { BadgeCheck, Globe, Mail, MessageCircle } from "lucide-react";
+import ComingSoonText from "../ComingSoonText";
 
 const footerPlatformLinks = [
-  "Find Support",
-  "Knowledge Base",
-  "How it works",
-  "Become a Peer",
+  { label: "Find Support", to: "/signup" },
+  { label: "Knowledge Base", to: "/login" },
+  { label: "How it works", to: "/#how-it-works" },
+  { label: "Become a Peer", comingSoon: true },
 ];
 
 const footerSupportLinks = [
@@ -30,20 +32,18 @@ export default function LandingFooter() {
               well-being.
             </p>
             <div className="flex gap-4">
-              <a
-                href="#"
+              <ComingSoonText
                 aria-label="Visit website"
-                className="rounded-lg bg-white/5 p-2 transition-colors duration-200 hover:scale-[1.02] hover:bg-white/10"
+                className="rounded-lg bg-white/5 p-2 text-outline-muted"
               >
                 <Globe className="h-5 w-5" aria-hidden="true" />
-              </a>
-              <a
-                href="#"
+              </ComingSoonText>
+              <ComingSoonText
                 aria-label="Send email"
-                className="rounded-lg bg-white/5 p-2 transition-colors duration-200 hover:scale-[1.02] hover:bg-white/10"
+                className="rounded-lg bg-white/5 p-2 text-outline-muted"
               >
                 <Mail className="h-5 w-5" aria-hidden="true" />
-              </a>
+              </ComingSoonText>
             </div>
           </div>
           <div className="grid grid-cols-2 gap-16">
@@ -53,13 +53,19 @@ export default function LandingFooter() {
               </h4>
               <ul className="space-y-4 font-body text-base text-outline-muted">
                 {footerPlatformLinks.map((link) => (
-                  <li key={link}>
-                    <a
-                      href="#"
-                      className="transition-colors duration-200 hover:text-on-dark-accent"
-                    >
-                      {link}
-                    </a>
+                  <li key={link.label}>
+                    {link.comingSoon ? (
+                      <ComingSoonText className="text-outline-muted">
+                        {link.label}
+                      </ComingSoonText>
+                    ) : (
+                      <Link
+                        to={link.to}
+                        className="transition-colors duration-200 hover:text-on-dark-accent"
+                      >
+                        {link.label}
+                      </Link>
+                    )}
                   </li>
                 ))}
               </ul>
@@ -71,12 +77,7 @@ export default function LandingFooter() {
               <ul className="space-y-4 font-body text-base text-outline-muted">
                 {footerSupportLinks.map((link) => (
                   <li key={link}>
-                    <a
-                      href="#"
-                      className="transition-colors duration-200 hover:text-on-dark-accent"
-                    >
-                      {link}
-                    </a>
+                    <ComingSoonText className="text-outline-muted">{link}</ComingSoonText>
                   </li>
                 ))}
               </ul>

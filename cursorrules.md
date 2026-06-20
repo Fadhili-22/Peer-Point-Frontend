@@ -81,9 +81,9 @@ User shape:
 { id, fullName, email, role: "student" | "counsellor" | "admin", isVerified }
 ```
 Test logins:
-- student@peerpoint.com / 123456 → redirect /student
-- counsellor@peerpoint.com / 123456 → redirect /counsellor if isVerified, else /pending-approval
-- admin@peerpoint.com / 123456 → redirect /admin
+- student@strathmore.edu / 123456 → redirect /student
+- counsellor@strathmore.edu / 123456 → redirect /counsellor if isVerified, else /pending-approval
+- admin@strathmore.edu / 123456 → redirect /admin
 
 Signup validation: email must end in `@strathmore.edu` for both student and counsellor signup. If not, show an inline error: "Please use your Strathmore University email address." Do not block on this silently — show the message under the email field.
 

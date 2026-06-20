@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { ChevronLeft, ChevronRight, Quote, Star } from "lucide-react";
 
 const testimonials = [
@@ -24,6 +25,23 @@ function StarRating() {
 }
 
 export default function LandingTestimonials() {
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  const goToPrevious = () => {
+    setActiveIndex(
+      (index) => (index - 1 + testimonials.length) % testimonials.length,
+    );
+  };
+
+  const goToNext = () => {
+    setActiveIndex((index) => (index + 1) % testimonials.length);
+  };
+
+  const visibleTestimonials = [
+    testimonials[activeIndex],
+    testimonials[(activeIndex + 1) % testimonials.length],
+  ];
+
   return (
     <section className="bg-background py-24">
       <div className="mx-auto w-full max-w-[1200px] px-5 md:px-10">
@@ -39,24 +57,26 @@ export default function LandingTestimonials() {
           <div className="flex gap-2">
             <button
               type="button"
+              onClick={goToPrevious}
               aria-label="Previous testimonial"
-              className="rounded-full border border-primary/20 p-4 transition-all duration-200 hover:scale-[1.02] hover:-translate-y-0.5 hover:bg-soft-teal"
+              className="rounded-full border border-primary/20 p-4 text-primary transition-all duration-200 hover:scale-[1.02] hover:-translate-y-0.5 hover:bg-soft-teal focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2"
             >
-              <ChevronLeft className="h-5 w-5 text-primary" aria-hidden="true" />
+              <ChevronLeft className="h-5 w-5" aria-hidden="true" />
             </button>
             <button
               type="button"
+              onClick={goToNext}
               aria-label="Next testimonial"
-              className="rounded-full bg-primary p-4 text-on-primary transition-all duration-200 hover:scale-[1.02] hover:-translate-y-0.5 hover:bg-primary-dark"
+              className="rounded-full bg-primary p-4 text-on-primary transition-all duration-200 hover:scale-[1.02] hover:-translate-y-0.5 hover:bg-primary-dark focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2"
             >
               <ChevronRight className="h-5 w-5" aria-hidden="true" />
             </button>
           </div>
         </div>
         <div className="grid gap-8 md:grid-cols-2">
-          {testimonials.map((testimonial) => (
+          {visibleTestimonials.map((testimonial, index) => (
             <blockquote
-              key={testimonial.program}
+              key={`${testimonial.program}-${index}`}
               className="relative rounded-[40px] border border-soft-teal bg-surface p-12 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md"
             >
               <Quote

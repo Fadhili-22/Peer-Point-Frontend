@@ -4,6 +4,13 @@ import { mockUsers } from "../data/mockUsers";
 const AuthContext = createContext(null);
 
 const STORAGE_KEY = "peerpoint_user";
+const REGISTERED_USERS_KEY = "peerpoint_registered_users";
+const STRATHMORE_EMAIL_ERROR =
+  "Please use your Strathmore University email address.";
+
+function isStrathmoreEmail(email) {
+  return email.toLowerCase().endsWith("@strathmore.edu");
+}
 
 function loadStoredUser() {
   try {
@@ -12,6 +19,28 @@ function loadStoredUser() {
   } catch {
     return null;
   }
+}
+
+function loadCustomUsers() {
+  try {
+    const stored = localStorage.getItem(REGISTERED_USERS_KEY);
+    return stored ? JSON.parse(stored) : [];
+  } catch {
+    return [];
+  }
+}
+
+function persistCustomUsers(customUsers) {
+  localStorage.setItem(REGISTERED_USERS_KEY, JSON.stringify(customUsers));
+}
+
+function getAllRegisteredUsers(customUsers) {
+  const mockEmails = new Set(mockUsers.map((entry) => entry.email.toLowerCase()));
+  const extras = customUsers.filter(
+    (entry) => !mockEmails.has(entry.email.toLowerCase())
+  );
+
+  return [...mockUsers, ...extras];
 }
 
 function toPublicUser(account) {
@@ -26,7 +55,7 @@ function toPublicUser(account) {
 
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(() => loadStoredUser());
-  const [registeredUsers, setRegisteredUsers] = useState(mockUsers);
+  const [customUsers, setCustomUsers] = useState(() => loadCustomUsers());
 
   const persistUser = (nextUser) => {
     if (nextUser) {
@@ -38,10 +67,21 @@ export function AuthProvider({ children }) {
   };
 
   const login = (email, password) => {
-    const account = registeredUsers.find(
+    const normalizedEmail = email.trim();
+    const normalizedPassword = password.trim();
+
+    if (!isStrathmoreEmail(normalizedEmail)) {
+      return {
+        success: false,
+        field: "email",
+        error: STRATHMORE_EMAIL_ERROR,
+      };
+    }
+
+    const account = getAllRegisteredUsers(customUsers).find(
       (entry) =>
-        entry.email.toLowerCase() === email.toLowerCase() &&
-        entry.password === password
+        entry.email.toLowerCase() === normalizedEmail.toLowerCase() &&
+        entry.password === normalizedPassword
     );
 
     if (!account) {
@@ -64,16 +104,20 @@ export function AuthProvider({ children }) {
   };
 
   const signup = ({ fullName, email, password, role }) => {
-    if (!email.toLowerCase().endsWith("@strathmore.edu")) {
+    const normalizedEmail = email.trim();
+    const normalizedPassword = password.trim();
+
+    if (!isStrathmoreEmail(normalizedEmail)) {
       return {
         success: false,
         field: "email",
-        error: "Please use your Strathmore University email address.",
+        error: STRATHMORE_EMAIL_ERROR,
       };
     }
 
-    const exists = registeredUsers.some(
-      (entry) => entry.email.toLowerCase() === email.toLowerCase()
+    const allUsers = getAllRegisteredUsers(customUsers);
+    const exists = allUsers.some(
+      (entry) => entry.email.toLowerCase() === normalizedEmail.toLowerCase()
     );
 
     if (exists) {
@@ -85,18 +129,20 @@ export function AuthProvider({ children }) {
     }
 
     const nextId =
-      registeredUsers.reduce((max, entry) => Math.max(max, entry.id), 0) + 1;
+      allUsers.reduce((max, entry) => Math.max(max, entry.id), 0) + 1;
 
     const newAccount = {
       id: nextId,
       fullName,
-      email,
-      password,
+      email: normalizedEmail,
+      password: normalizedPassword,
       role,
       isVerified: role !== "counsellor",
     };
 
-    setRegisteredUsers((prev) => [...prev, newAccount]);
+    const nextCustomUsers = [...customUsers, newAccount];
+    setCustomUsers(nextCustomUsers);
+    persistCustomUsers(nextCustomUsers);
 
     const publicUser = toPublicUser(newAccount);
     persistUser(publicUser);
@@ -125,7 +171,7 @@ export function AuthProvider({ children }) {
       logout,
       isAuthenticated: Boolean(user),
     }),
-    [user]
+    [user, customUsers]
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

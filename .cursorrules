@@ -112,7 +112,7 @@ New signups should create a mock user with:
 Student:
 
 ```text
-student@peerpoint.com
+student@strathmore.edu
 123456
 ```
 
@@ -125,7 +125,7 @@ Redirect:
 Counsellor:
 
 ```text
-counsellor@peerpoint.com
+counsellor@strathmore.edu
 123456
 ```
 
@@ -138,7 +138,7 @@ Redirect:
 Admin:
 
 ```text
-admin@peerpoint.com
+admin@strathmore.edu
 123456
 ```
 
@@ -148,9 +148,33 @@ Redirect:
 /admin
 ```
 
+### Email Rules
+
+PeerPoint is restricted to members of the Strathmore University community.
+
+All accounts in the system must use:
+
+```text
+@strathmore.edu
+```
+
+This applies to:
+
+* Students
+* Peer Counsellors
+* Administrators
+
+Any other email domain should be rejected with an inline validation error.
+
+Error message:
+
+```text
+Please use your Strathmore University email address.
+```
+
 These test accounts exist only for frontend routing and demonstration purposes.
 
-They do not imply public signup paths for counsellors or admins.
+They do not imply public signup paths for counsellors or administrators.
 
 ### Route Behaviour
 

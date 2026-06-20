@@ -2,7 +2,7 @@ export const mockUsers = [
   {
     id: 1,
     fullName: "John Doe",
-    email: "student@peerpoint.com",
+    email: "student@strathmore.edu",
     password: "123456",
     role: "student",
     isVerified: true,
@@ -10,7 +10,7 @@ export const mockUsers = [
   {
     id: 2,
     fullName: "Jane Doe",
-    email: "counsellor@peerpoint.com",
+    email: "counsellor@strathmore.edu",
     password: "123456",
     role: "counsellor",
     isVerified: true,
@@ -18,7 +18,7 @@ export const mockUsers = [
   {
     id: 3,
     fullName: "Admin Sarah",
-    email: "admin@peerpoint.com",
+    email: "admin@strathmore.edu",
     password: "123456",
     role: "admin",
     isVerified: true,
